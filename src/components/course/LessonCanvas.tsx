@@ -14,6 +14,7 @@ import { ContextSection, DiscoverSection, UnderstandSection, VocabLabel } from '
 import { SpeakingSection, TimedSection, WritingSection } from './ApplySections'
 import { RichText } from './RichText'
 import { MasteryBar } from './MasteryBar'
+import { RoleplayExercise } from './RoleplayExercise'
 
 interface UnitState {
   /** First attempt per exercise – retries never inflate the score. */
@@ -95,6 +96,8 @@ export function LessonCanvas({ unit, locale, signedIn, serverCompleted, dueMista
   const byId = useMemo(() => new Map(unit.exercises.map((e) => [e.id, e])), [unit])
   const pool = useMemo(() => unit.exercises.map((exercise) => ({ unit, exercise, key: `${unit.slug}:${exercise.id}` })), [unit])
   const section = unit.sections[active]
+  const roleplayIndex = unit.sections.findIndex((s) => s.kind === 'context' && s.roleplay)
+  const roleplaySection = unit.sections[roleplayIndex]
 
   // Restore this browser's progress after hydration (server render has none).
   useEffect(() => {
@@ -214,7 +217,12 @@ export function LessonCanvas({ unit, locale, signedIn, serverCompleted, dueMista
       case 'understand':
         return <UnderstandSection rules={s.rules} locale={locale} />
       case 'context':
-        return <ContextSection scene={pick(s.scene, locale)} dialogue={s.dialogue} examples={s.examples} locale={locale} />
+        return (
+          <>
+            {s.roleplay && <RoleplayExercise key={s.key} scenario={s.roleplay} locale={locale} />}
+            <ContextSection scene={pick(s.scene, locale)} dialogue={s.dialogue} examples={s.examples} locale={locale} />
+          </>
+        )
       case 'practice':
       case 'listening':
         return (
@@ -537,6 +545,11 @@ export function LessonCanvas({ unit, locale, signedIn, serverCompleted, dueMista
           <span className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">🎯 {t('goal')}</span>
           {pick(unit.goal, locale)}
         </p>
+        {active !== roleplayIndex && roleplaySection?.kind === 'context' && roleplaySection.roleplay && (
+          <button type="button" onClick={() => go(roleplayIndex)} className="self-start min-h-11 rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold hover:border-gray-900 dark:border-neutral-600 dark:hover:border-gray-100">
+            {pick(roleplaySection.roleplay.title, locale)} →
+          </button>
+        )}
       </header>
 
       {/* Mobile: section pills */}

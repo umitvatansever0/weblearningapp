@@ -1,5 +1,6 @@
 import type { CourseUnit, Exercise, VocabItem } from '../types'
 import { l } from '../l10n'
+import { DELIVERY_ROLEPLAY } from './lieferung-roleplay'
 
 const VOCAB: VocabItem[] = [
   { word: 'eine Entscheidung treffen', emoji: '⚖️', translation: l('to make a decision', 'karar vermek', 'entscheiden'), example: 'Wir müssen bis Freitag eine Entscheidung treffen.' },
@@ -521,6 +522,7 @@ export const UNIT_B1_17_ARBEITSWELT: CourseUnit = {
     {
       key: 'context',
       kind: 'context',
+      roleplay: DELIVERY_ROLEPLAY,
       title: l('See it in context', 'Bağlamda gör', 'Im Kontext'),
       scene: l('Simulation: a job interview for a customer advisor position.', 'Simülasyon: müşteri danışmanı pozisyonu için iş görüşmesi.', 'Simulation: Vorstellungsgespräch.'),
       dialogue: [
