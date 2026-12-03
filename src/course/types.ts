@@ -190,6 +190,17 @@ export type Exercise =
 
 export type ExerciseType = Exercise['type']
 
+export interface Roleplay {
+  title: L10n
+  setup: L10n
+  start: string
+  turns: Record<string, {
+    line: string
+    replies: { text: string; feedback: L10n; next: string }[]
+  }>
+  writing: { prompt: L10n; stem: string; answer: string; hint: L10n }
+}
+
 interface SectionBase {
   key: string
   title: L10n
@@ -204,6 +215,7 @@ export type Section =
       scene: L10n
       dialogue: DialogueLine[]
       examples: WorkedExample[]
+      roleplay?: Roleplay
     })
   | (SectionBase & { kind: 'practice'; exercises: string[] })
   | (SectionBase & {
